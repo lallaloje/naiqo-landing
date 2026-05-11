@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naiqo — Software IA para Salones de Unas</title>
+  <meta name="description" content="La plataforma de inteligencia artificial que gestiona tu salon de unas: agenda, recordatorios automaticos y analisis en tiempo real. Unete a la lista de espera." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #E8007A; --pink-light: #FF2D95; --purple: #7700CC; --purple-dark: #5500AA;
+      --gradient: linear-gradient(160deg, #E8007A 0%, #9900BB 50%, #7700CC 100%);
+      --gradient-hero: linear-gradient(175deg, #FF0090 0%, #AA00CC 55%, #7700CC 100%);
+      --white: #ffffff; --gray-50: #fdf5fb; --gray-100: #f9eef7;
+      --gray-300: #e4c8e0; --gray-500: #7a5a75; --gray-700: #3d1f3a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--white); color: var(--gray-700); line-height: 1.6; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(119,0,204,0.92); backdrop-filter: blur(12px); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { color: white; font-size: 20px; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; gap: 0; flex-direction: column; line-height: 1; }
+    .logo-arc { width: 40px; height: 6px; border-bottom: 2px solid rgba(255,255,255,0.7); border-radius: 0 0 50% 50%; margin-top: -1px; }
+    nav a.nav-cta { background: white; color: var(--purple); padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    nav a.nav-cta:hover { background: rgba(255,255,255,0.9); transform: translateY(-1px); }
+    .hero { background: var(--gradient-hero); min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 100px 24px 80px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.08) 0%, transparent 60%); pointer-events: none; }
+    .hero-inner { max-width: 680px; position: relative; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; margin-bottom: 28px; backdrop-filter: blur(4px); }
+    .badge::before { content: "u25CF"; font-size: 8px; color: #FFB3E0; }
+    h1 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; color: white; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
+    .hero-sub { font-size: clamp(15px, 2vw, 18px); color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto 40px; line-height: 1.7; }
+    .waitlist-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 480px; margin: 0 auto 20px; }
+    .waitlist-form input[type="email"] { flex: 1; min-width: 220px; padding: 14px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: white; font-size: 15px; outline: none; transition: border 0.2s, background 0.2s; backdrop-filter: blur(4px); }
+    .waitlist-form input::placeholder { color: rgba(255,255,255,0.45); }
+    .waitlist-form input:focus { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.18); }
+    .waitlist-form button { padding: 14px 24px; background: white; color: var(--purple); border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .waitlist-form button:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); }
+    .waitlist-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 10px; }
+    #form-message, #form-message2 { font-size: 14px; font-weight: 500; margin-top: 12px; min-height: 20px; }
+    #form-message.success, #form-message2.success { color: #4ade80; }
+    #form-message.error, #form-message2.error { color: #f87171; }
+    .proof { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 48px; flex-wrap: wrap; }
+    .proof-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.5); font-size: 13px; }
+    .proof-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.15); }
+    .section { padding: 80px 24px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--pink); margin-bottom: 12px; }
+    .section-title { font-size: clamp(24px, 4vw, 36px); font-weight: 800; color: var(--purple); line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 14px; }
+    .section-sub { font-size: 16px; color: var(--gray-500); max-width: 520px; margin-bottom: 48px; line-height: 1.7; }
+    .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .problem-card { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .problem-card:hover { border-color: rgba(232,0,122,0.25); box-shadow: 0 4px 20px rgba(119,0,204,0.08); }
+    .problem-icon { font-size: 28px; margin-bottom: 14px; }
+    .problem-card h3 { font-size: 15px; font-weight: 700; color: var(--purple); margin-bottom: 8px; }
+    .problem-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+    .features-section { background: var(--gradient); padding: 80px 24px; position: relative; overflow: hidden; }
+    .features-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 80%, rgba(255,255,255,0.07) 0%, transparent 60%); pointer-events: none; }
+    .features-inner { max-width: 900px; margin: 0 auto; position: relative; }
+    .features-section .section-title { color: white; }
+    .features-section .section-sub { color: rgba(255,255,255,0.6); }
+    .features-section .section-label { color: rgba(255,200,230,0.9); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 24px; transition: background 0.2s, transform 0.2s; backdrop-filter: blur(4px); }
+    .feature-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-2px); }
+    .feature-num { width: 36px; height: 36px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: white; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 8px; }
+    .feature-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+    .how-step { text-align: center; padding: 28px 20px; }
+    .how-step-num { width: 48px; height: 48px; background: var(--gradient); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; margin: 0 auto 16px; box-shadow: 0 4px 16px rgba(119,0,204,0.3); }
+    .how-step h3 { font-size: 15px; font-weight: 700; color: var(--purple); margin-bottom: 6px; }
+    .how-step p { font-size: 13px; color: var(--gray-500); }
+    .cta-section { background: linear-gradient(160deg, var(--purple-dark) 0%, var(--pink) 100%); padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
+    .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.1) 0%, transparent 60%); pointer-events: none; }
+    .cta-section h2 { font-size: clamp(24px, 4vw, 40px); font-weight: 800; color: white; letter-spacing: -0.5px; margin-bottom: 14px; }
+    .cta-section p { font-size: 16px; color: rgba(255,255,255,0.55); margin-bottom: 36px; }
+    footer { background: #2d0050; padding: 28px 24px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.3); }
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    footer a:hover { color: white; }
+    @media (max-width: 600px) {
+      .waitlist-form { flex-direction: column; }
+      .waitlist-form input, .waitlist-form button { width: 100%; }
+      .proof { flex-direction: column; gap: 10px; }
+      .proof-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">NAIQO<div class="logo-arc"></div></div>
+  <a href="#waitlist" class="nav-cta">Unete a la lista</a>
+</nav>
+<section class="hero" id="waitlist">
+  <div class="hero-inner">
+    <div class="badge">Lista de espera abierta</div>
+    <h1>Tu salon tiene la agenda llena.<br>Pero los numeros no cuadran.</h1>
+    <p class="hero-sub">Naiqo es el software de IA disenado para salones de unas y academias. Agenda automatica, recordatorios, control de equipo y analisis en tiempo real todo en espanol, sin complicaciones.</p>
+    <form class="waitlist-form" id="waitlistForm" onsubmit="submitWaitlist(event)">
+      <input type="email" id="emailInput" placeholder="tu@email.com" required autocomplete="email" />
+      <button type="submit" id="submitBtn">Quiero acceso anticipado</button>
+    </form>
+    <div id="form-message"></div>
+    <p class="form-note">Sin spam. Solo te avisamos cuando puedas acceder.</p>
+    <div class="proof">
+      <div class="proof-item"><span>Primeros salones piloto activos</span></div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><span>Hecho para Espana y Latinoamerica</span></div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><span>Setup en menos de 7 minutos</span></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">El problema</div>
+    <h2 class="section-title">Te suena alguna de estas situaciones?</h2>
+    <p class="section-sub">El 90% de salones de unas sigue gestionandose con papel y WhatsApp en 2026. No porque les guste, sino porque no habia una alternativa pensada para ellas.</p>
+    <div class="problems-grid">
+      <div class="problem-card"><div class="problem-icon">&#128241;</div><h3>2 horas al dia en WhatsApp</h3><p>40-60 mensajes diarios para gestionar citas. Eso son 60 horas al mes de tu vida.</p></div>
+      <div class="problem-card"><div class="problem-icon">&#128184;</div><h3>+4.000 EUR al anyo perdidos</h3><p>2 cancelaciones de ultima hora a la semana = mas de 4.000 EUR al anyo que desaparecen.</p></div>
+      <div class="problem-card"><div class="problem-icon">&#128202;</div><h3>Sin visibilidad del negocio</h3><p>No sabes en tiempo real cuanto has facturado esta semana ni que servicios son rentables.</p></div>
+      <div class="problem-card"><div class="problem-icon">&#128552;</div><h3>Domingos de estres</h3><p>La semana empieza el domingo revisando citas y mandando recordatorios a mano.</p></div>
+    </div>
+  </div>
+</section>
+<section class="features-section">
+  <div class="features-inner">
+    <div class="section-label">La solucion</div>
+    <h2 class="section-title">Todo lo que necesita tu salon, en un solo lugar</h2>
+    <p class="section-sub">Naiqo hace el trabajo administrativo por ti para que puedas centrarte en lo que sabes hacer.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-num">1</div><h3>Agenda digital en tiempo real</h3><p>Tus clientas reservan solas desde el enlace de tu salon.</p></div>
+      <div class="feature-card"><div class="feature-num">2</div><h3>Recordatorios automaticos</h3><p>El sistema manda recordatorios 48h antes. Las cancelaciones se reducen hasta un 80%.</p></div>
+      <div class="feature-card"><div class="feature-num">3</div><h3>Historial de cada clienta</h3><p>Servicios anteriores, preferencias, alergias, ticket medio. Todo visible con un click.</p></div>
+      <div class="feature-card"><div class="feature-num">4</div><h3>Analisis y metricas</h3><p>Tasa de retorno, ocupacion de agenda y ticket medio para tomar decisiones.</p></div>
+      <div class="feature-card"><div class="feature-num">5</div><h3>Gestion de equipo</h3><p>Cada tecnica ve su horario y sus citas en tiempo real.</p></div>
+      <div class="feature-card"><div class="feature-num">6</div><h3>Dashboard de manyana</h3><p>30 segundos y ya sabes cuantas citas tienes y la facturacion estimada.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" style="background: var(--gray-50);">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">Como funciona</div>
+    <h2 class="section-title">Setup en menos de 7 minutos</h2>
+    <p class="section-sub" style="margin: 0 auto 48px;">Sin instalaciones. Sin formacion. Sin llamar a soporte tecnico.</p>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-step-num">1</div><h3>Crea tu salon</h3><p>Nombre, servicios con precio y duracion, horario disponible. 3 minutos.</p></div>
+      <div class="how-step"><div class="how-step-num">2</div><h3>Anade tu equipo</h3><p>Cada tecnica recibe acceso a su perfil. 1 minuto.</p></div>
+      <div class="how-step"><div class="how-step-num">3</div><h3>Comparte tu enlace</h3><p>Copia el link y pegalo en la bio de tu Instagram. 30 segundos.</p></div>
+      <div class="how-step"><div class="how-step-num">4</div><h3>Listo</h3><p>Tu salon ya recibe reservas online con recordatorios automaticos.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <h2>Tienes un salon de unas o academia?</h2>
+  <p>Unete a la lista de espera y se de los primeros en acceder a Naiqo cuando abramos.</p>
+  <form class="waitlist-form" id="waitlistForm2" onsubmit="submitWaitlist2(event)" style="justify-content:center; margin: 0 auto 16px;">
+    <input type="email" id="emailInput2" placeholder="tu@email.com" required autocomplete="email" />
+    <button type="submit" id="submitBtn2">Unirme a la lista</button>
+  </form>
+  <div id="form-message2"></div>
+  <p class="form-note">Sin spam. Solo te avisamos cuando puedas acceder.</p>
+</section>
+<footer>
+  <p style="margin-bottom:8px"><strong style="color:white;letter-spacing:2px">NAIQO</strong> - Plataforma IA para Salones de Unas</p>
+  <p>
+    <a href="mailto:naiqoia@gmail.com">naiqoia@gmail.com</a> &nbsp;·&nbsp;
+    <a href="https://www.instagram.com/naiqo_vdo" target="_blank">Instagram @naiqo_vdo</a> &nbsp;·&nbsp;
+    <a href="https://www.tiktok.com/@naiqoia" target="_blank">TikTok @naiqoia</a> &nbsp;·&nbsp;
+    2026 Naiqo. Todos los derechos reservados.
+  </p>
+</footer>
+<script>
+  const SUPABASE_URL = 'https://tpwdbapkfmewxtatoytr.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwd2RiYXBrZm1ld3h0YXRveXRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5MDE2NjQsImV4cCI6MjA5MjQ3NzY2NH0.P6vGsS-fXxpqA3Ixh0sKslxR6kQ-UxbGQkvzZiIxPXA';
+  async function insertEmail(email) {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ email: email })
+    });
+    if (!res.ok && res.status !== 201) {
+      const err = await res.json().catch(() => ({}));
+      if (err.code === '23505') return { duplicate: true };
+      throw new Error('Error al guardar');
+    }
+    return { ok: true };
+  }
+  async function handleSubmit(emailId, btnId, msgId) {
+    const email = document.getElementById(emailId).value.trim();
+    const btn = document.getElementById(btnId);
+    const msg = document.getElementById(msgId);
+    if (!email) return;
+    btn.disabled = true; btn.textContent = 'Enviando...'; msg.textContent = ''; msg.className = '';
+    try {
+      const result = await insertEmail(email);
+      if (result.duplicate) { msg.textContent = 'Ya estas en la lista. Te avisamos pronto'; msg.className = 'success'; }
+      else { msg.textContent = 'Apuntada! Te avisamos cuando puedas acceder a Naiqo'; msg.className = 'success'; document.getElementById(emailId).value = ''; }
+    } catch(e) { msg.textContent = 'Algo ha fallado. Escribenos a naiqoia@gmail.com'; msg.className = 'error'; }
+    finally { btn.disabled = false; btn.textContent = emailId === 'emailInput' ? 'Quiero acceso anticipado' : 'Unirme a la lista'; }
+  }
+  function submitWaitlist(e) { e.preventDefault(); handleSubmit('emailInput','submitBtn','form-message'); }
+  function submitWaitlist2(e) { e.preventDefault(); handleSubmit('emailInput2','submitBtn2','form-message2'); }
+</script>
+</body>
+</html>
